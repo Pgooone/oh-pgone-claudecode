@@ -1,0 +1,75 @@
+{
+  "version": 2,
+  "plugins": {
+    "superpowers@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\11596\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\5.0.7",
+        "version": "5.0.7",
+        "installedAt": "2026-02-11T20:42:06.820Z",
+        "lastUpdated": "2026-04-02T14:45:11.024Z",
+        "gitCommitSha": "a98c5dfc9de0df5318f4980d91d24780a566ee60"
+      }
+    ],
+    "ui-ux-pro-max@ui-ux-pro-max-skill": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\11596\\.claude\\plugins\\cache\\ui-ux-pro-max-skill\\ui-ux-pro-max\\2.5.0",
+        "version": "2.5.0",
+        "installedAt": "2026-02-11T20:50:13.823Z",
+        "lastUpdated": "2026-03-28T07:06:14.124Z",
+        "gitCommitSha": "875d216631db6ef5b4b7f02e913029bad2fc6b87"
+      }
+    ],
+    "superpowers@superpowers-marketplace": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\11596\\.claude\\plugins\\cache\\superpowers-marketplace\\superpowers\\5.0.6",
+        "version": "5.0.6",
+        "installedAt": "2026-02-13T19:48:34.244Z",
+        "lastUpdated": "2026-03-28T06:35:36.873Z",
+        "gitCommitSha": "e16d611eee14ac4c3253b4bf4c55a98d905c2e64"
+      }
+    ],
+    "chrome-devtools-mcp@chrome-devtools-plugins": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\11596\\.claude\\plugins\\cache\\chrome-devtools-plugins\\chrome-devtools-mcp\\0.20.3",
+        "version": "0.20.3",
+        "installedAt": "2026-02-23T09:15:51.741Z",
+        "lastUpdated": "2026-03-28T07:05:47.200Z",
+        "gitCommitSha": "d0fbf2522a5003f90eea2e8929fc1ad0ada03a57"
+      }
+    ],
+    "claude-hud@claude-hud": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\11596\\.claude\\plugins\\cache\\claude-hud\\claude-hud\\0.0.11",
+        "version": "0.0.11",
+        "installedAt": "2026-03-16T10:32:15.151Z",
+        "lastUpdated": "2026-03-23T14:09:18.826Z",
+        "gitCommitSha": "e10c67db09e3c1266ac7a74b080653896591bae3"
+      }
+    ],
+    "planning-with-files@planning-with-files": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\11596\\.claude\\plugins\\cache\\planning-with-files\\planning-with-files\\2.23.0",
+        "version": "2.23.0",
+        "installedAt": "2026-03-30T15:40:14.863Z",
+        "lastUpdated": "2026-03-30T15:40:14.863Z",
+        "gitCommitSha": "bb3a21ab0d3efbfb3f719124644fc2688a3373e4"
+      }
+    ],
+    "skill-creator@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\11596\\.claude\\plugins\\cache\\claude-plugins-official\\skill-creator\\b091cb4179d3",
+        "version": "b091cb4179d3",
+        "installedAt": "2026-04-02T14:45:26.623Z",
+        "lastUpdated": "2026-04-02T14:45:26.623Z",
+        "gitCommitSha": "b091cb4179d3b62a6e2a39910461c7ec7165b1ef"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+[2026-04-03 19:06:56] [Session: abc123de] [Pre] [Bash] Command: ls -la | Description: List files
+[2026-04-03 19:06:56] [Session: abc123de] [Pre] [Edit] File: src/main.js
+[2026-04-03 19:06:56] [Session: abc123de] [Post] [Write] File modified: README.md

@@ -1,0 +1,51 @@
+{
+  "claude-plugins-official": {
+    "source": {
+      "source": "github",
+      "repo": "anthropics/claude-plugins-official"
+    },
+    "installLocation": "C:\\Users\\11596\\.claude\\plugins\\marketplaces\\claude-plugins-official",
+    "lastUpdated": "2026-04-02T14:45:09.080Z",
+    "autoUpdate": false
+  },
+  "superpowers-marketplace": {
+    "source": {
+      "source": "github",
+      "repo": "obra/superpowers-marketplace"
+    },
+    "installLocation": "C:\\Users\\11596\\.claude\\plugins\\marketplaces\\superpowers-marketplace",
+    "lastUpdated": "2026-03-28T06:35:34.753Z"
+  },
+  "ui-ux-pro-max-skill": {
+    "source": {
+      "source": "github",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    "installLocation": "C:\\Users\\11596\\.claude\\plugins\\marketplaces\\ui-ux-pro-max-skill",
+    "lastUpdated": "2026-03-28T07:06:14.024Z"
+  },
+  "chrome-devtools-plugins": {
+    "source": {
+      "source": "github",
+      "repo": "ChromeDevTools/chrome-devtools-mcp"
+    },
+    "installLocation": "C:\\Users\\11596\\.claude\\plugins\\marketplaces\\chrome-devtools-plugins",
+    "lastUpdated": "2026-03-28T07:05:47.118Z"
+  },
+  "planning-with-files": {
+    "source": {
+      "source": "github",
+      "repo": "OthmanAdi/planning-with-files"
+    },
+    "installLocation": "C:\\Users\\11596\\.claude\\plugins\\marketplaces\\planning-with-files",
+    "lastUpdated": "2026-03-30T15:33:54.382Z"
+  },
+  "claude-hud": {
+    "source": {
+      "source": "github",
+      "repo": "jarrodwatts/claude-hud"
+    },
+    "installLocation": "C:\\Users\\11596\\.claude\\plugins\\marketplaces\\claude-hud",
+    "lastUpdated": "2026-03-28T06:32:20.994Z"
+  }
+}

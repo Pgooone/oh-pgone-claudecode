@@ -1,0 +1,8 @@
+{
+  "display": {
+    "showTools": true,
+    "showDuration": true,
+    "showConfigCounts": true,
+    "showSessionName": true
+  }
+}
