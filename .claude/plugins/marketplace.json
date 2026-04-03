@@ -1,0 +1,15 @@
+{
+  "name": "oh-pgone-claudecode",
+  "owner": {
+    "name": "Pgooone",
+    "url": "https://github.com/Pgooone"
+  },
+  "plugins": [
+    {
+      "name": "oh-pgone-claudecode",
+      "source": "./",
+      "description": "中文本地化 Claude Code 增强生态 - 团队内部标准化脚手架",
+      "version": "0.1.1"
+    }
+  ]
+}

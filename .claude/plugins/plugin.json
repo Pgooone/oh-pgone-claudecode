@@ -1,0 +1,13 @@
+{
+  "name": "oh-pgone-claudecode",
+  "description": "中文本地化 Claude Code 增强生态，提供审计日志、Hooks 模板和团队标准化配置",
+  "version": "0.1.1",
+  "author": {
+    "name": "Pgooone",
+    "url": "https://github.com/Pgooone"
+  },
+  "repository": "https://github.com/Pgooone/oh-pgone-claudecode",
+  "license": "MIT",
+  "keywords": ["claude-code", "hooks", "audit", "chinese", "scaffold"],
+  "skills": []
+}

@@ -33,6 +33,20 @@
 
 ---
 
+### ✅ v0.1.1 - 脚手架可用性 (补丁版)
+
+**完成内容**:
+- [x] Marketplace 配置文件 (marketplace.json + plugin.json)
+- [x] 默认 settings.json（关联审计日志 Hooks）
+- [x] 支持 marketplace 安装和直接 clone 两种分发方式
+
+**文件**:
+- `.claude/settings.json` - 默认 Hooks 配置
+- `.claude/plugins/marketplace.json` - Marketplace 定义
+- `.claude/plugins/plugin.json` - 插件元数据
+
+---
+
 ### 🚧 v0.2.0 - 核心系统 (当前迭代)
 
 **目标**: 建立完整的分层架构
@@ -93,24 +107,29 @@
 **目标**: 建立完整的 Skills 体系
 
 #### 1. 开发工作流 Skills
-- [ ] **tdd-flow** - TDD 驱动开发
+- [ ] **commit-helper** - Commit Message 优化
 - [ ] **code-review** - 智能代码审查
 - [ ] **refactor-pro** - 重构专家
-- [ ] **debug-master** - 调试大师
+- [ ] **debug-assistant** - 调试助手
 
-#### 2. 框架/语言专用 Skills
-- [ ] **spring-boot-cn** - Spring Boot 中文开发
-- [ ] **react-next-cn** - React/Next.js 中文开发
-- [ ] **django-cn** - Django 中文开发
-- [ ] **go-micro-cn** - Go 微服务中文开发
-
-#### 3. 文档与沟通 Skills
+#### 2. 文档与沟通 Skills
 - [ ] **doc-writer** - 技术文档撰写
 - [ ] **api-doc** - API 文档生成
 - [ ] **pr-writer** - PR 描述生成
 - [ ] **commit-message** - 提交信息优化
 
-#### 4. 分析研究 Skills
+#### 3. 中文特化 Skills
+- [ ] **cn-comment-standard** - 中文注释规范
+- [ ] **cn-doc-template** - 中文文档模板
+- [ ] **cn-commit-style** - 中文 Commit Message 风格
+
+#### 4. 框架/语言专用 Skills
+- [ ] **spring-boot-cn** - Spring Boot 中文开发
+- [ ] **react-next-cn** - React/Next.js 中文开发
+- [ ] **django-cn** - Django 中文开发
+- [ ] **go-micro-cn** - Go 微服务中文开发
+
+#### 5. 分析研究 Skills
 - [ ] **tech-research** - 技术调研
 - [ ] **market-analysis** - 市场分析
 - [ ] **code-audit** - 代码审计
@@ -202,6 +221,7 @@
 | 版本 | 目标 | 关键成果 |
 |-----|------|---------|
 | v0.1.0 | 基础验证 | Hooks 审计系统可用 |
+| v0.1.1 | 脚手架可用性 | Marketplace 配置 + 分发机制 |
 | v0.2.0 | 核心能力 | 记忆+安全+成本系统 |
 | v0.3.0 | 技能生态 | 20+ 可用 Skills |
 | v0.4.0 | 智能体网络 | 10+ 专业 Agents |
