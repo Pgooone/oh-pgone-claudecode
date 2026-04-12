@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -c \"(New-Object Media.SoundPlayer 'C:\\Users\\11596\\.claude\\notification.wav').PlaySync()\""
+          }
+        ]
+      }
+    ]
+  }
+}

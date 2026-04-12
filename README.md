@@ -55,6 +55,7 @@ oh-pgone-claudecode/
 │   │   ├── find-skills/              # 技能查找
 │   │   ├── web-access/               # 网页访问
 │   │   ├── wordtranslate/            # Word 翻译
+│   │   ├── stop-notification/        # Stop 音频通知
 │   │   └── templates/                # Skill 模板
 │   │
 │   ├── agents/                       # 【智能体】
@@ -115,6 +116,11 @@ oh-pgone-claudecode/
 [2026-04-03 19:06:56] [Session: abc123de] [Post] [Write] File modified: README.md
 ```
 
+#### 2. Stop 音频通知 (Stop Notification)
+- ✅ **Stop Hook 音频反馈**: Claude 完成回复后自动播放通知音
+- ✅ **跨平台配置**: Windows / macOS / Linux 示例全覆盖
+- ✅ **Skill 化封装**: 提供可复用的 `stop-notification` Skill
+
 ### 🚧 开发中功能
 
 #### 2. 核心引擎 (Core Engine)
@@ -171,6 +177,7 @@ cat .claude/logs/audit-$(date +%Y-%m-%d).log
 | [hooks/README.md](.claude/hooks/README.md) | Hooks 使用指南 |
 | [hooks-case-study.md](.claude/hooks/hooks-case-study.md) | Hooks 案例教程 |
 | [claude-code-hooks-guide.md](.claude/hooks/claude-code-hooks-guide.md) | 完整 Hooks 指南 |
+| [skill/stop-notification](.claude/skill/stop-notification/SKILL.md) | Stop 音频通知 Skill |
 
 ---
 
