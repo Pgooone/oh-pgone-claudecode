@@ -56,6 +56,7 @@ oh-pgone-claudecode/
 │   │   ├── web-access/               # 网页访问
 │   │   ├── wordtranslate/            # Word 翻译
 │   │   ├── stop-notification/        # Stop 音频通知
+│   │   ├── deploy-long-running-agent/# 长时自动编程 Agent 工作区部署
 │   │   └── templates/                # Skill 模板
 │   │
 │   ├── agents/                       # 【智能体】
@@ -121,6 +122,14 @@ oh-pgone-claudecode/
 - ✅ **跨平台配置**: Windows / macOS / Linux 示例全覆盖
 - ✅ **Skill 化封装**: 提供可复用的 `stop-notification` Skill
 
+#### 3. 长时自动编程 Agent 部署 (Deploy Long-Running Agent)
+- ✅ **PRD 转 Agent 工作区**: 读取 PRD 一键生成完整的 AI 自动编程环境
+- ✅ **Create + Update 双模式**: 从零创建或在已有项目上增量追加需求
+- ✅ **多技术栈支持**: Python / Node.js / Go / Java / Rust 自动检测
+- ✅ **双平台自动化**: Bash + PowerShell 无人值守循环脚本
+- ✅ **原生选择界面**: 使用 Claude Code AskUserQuestion 让用户选择开发模式
+- ✅ **方法论**: 基于 SamuelQZQ 本土化实践 + Anthropic 官方文章
+
 ### 🚧 开发中功能
 
 #### 2. 核心引擎 (Core Engine)
@@ -178,6 +187,8 @@ cat .claude/logs/audit-$(date +%Y-%m-%d).log
 | [hooks-case-study.md](.claude/hooks/hooks-case-study.md) | Hooks 案例教程 |
 | [claude-code-hooks-guide.md](.claude/hooks/claude-code-hooks-guide.md) | 完整 Hooks 指南 |
 | [skill/stop-notification](.claude/skill/stop-notification/SKILL.md) | Stop 音频通知 Skill |
+| [skill/deploy-long-running-agent/SKILL.md](.claude/skill/deploy-long-running-agent/SKILL.md) | 长时自动编程 Agent 部署 Skill |
+| [skill/deploy-long-running-agent/JOURNEY.md](.claude/skill/deploy-long-running-agent/JOURNEY.md) | Skill 制作历程与经验总结 |
 
 ---
 
