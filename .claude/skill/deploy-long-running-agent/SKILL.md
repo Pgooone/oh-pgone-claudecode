@@ -137,17 +137,25 @@ Create empty `__init__.py` or `index.ts` placeholder files as needed.
 
 ### Step 4: Generate `architecture.md`
 
-Write a comprehensive architecture document including:
+Write a comprehensive architecture document. Each section must contain specific content, not just a heading:
 
-1. **Project Overview** — what the product does
-2. **Tech Stack Table** — layer-by-layer choices
-3. **System Architecture Diagram** — Mermaid flowchart
-4. **Core Business Process Diagrams** — Mermaid flowcharts for key user flows
-5. **Data Model** — ER diagram (Mermaid) + table definitions
-6. **API Design** — method, path, description tables
-7. **External Service Integration** — endpoints, auth, request/response examples
-8. **Configuration Design** — key config fields
-9. **Notification / Message Templates** — if applicable
+1. **Project Overview** — 1-2 sentences: what the product does, who the target users are, and what problem it solves.
+
+2. **Tech Stack Table** — Use a markdown table: | Layer | Technology | Purpose |
+
+3. **System Architecture Diagram** — Mermaid flowchart showing the complete data flow: Frontend → Backend → Database → External Services. Include all components mentioned in the PRD.
+
+4. **Core Business Process Diagrams** — At least one Mermaid flowchart for the primary user journey (e.g., user registration → create item → process → result). Cover the main use case from the PRD.
+
+5. **Data Model** — Mermaid ER diagram showing entity relationships. Follow with a table for each entity: | Field | Type | Constraints | Description |
+
+6. **API Design** — Table: | Method | Path | Description | Request Body | Response Body |. Include authentication requirements if mentioned in PRD.
+
+7. **External Service Integration** — For each external API: endpoint URL pattern, auth method, a concrete request example, and expected response example. Use placeholders like `your_api_key_here` for sensitive data.
+
+8. **Configuration Design** — Table: | Config Key | Description | Default | Required |. Include all env vars from `.env.example`.
+
+9. **Notification / Message Templates** — If the PRD mentions notifications (webhooks, emails, IM), include the exact message template format with placeholders.
 
 Use concrete details from the PRD. Do not make up endpoint URLs or API keys unless the PRD provides them.
 
@@ -180,6 +188,14 @@ Each task must be a JSON object:
 }
 ```
 
+Task granularity rules:
+- A single task should be completable in **30–60 minutes** by an AI agent
+- If a task has more than **8 steps**, split it into two tasks
+- If a task touches **multiple unrelated modules**, split it into multiple tasks
+- Keep foundational tasks (scaffold, DB, auth) before feature tasks
+- Keep integration tasks (notifications, webhooks) after core logic tasks
+- Keep testing tasks near the end, after the features they test exist
+
 Rules:
 
 - `steps` should be concrete enough that an AI agent can verify them
@@ -199,11 +215,72 @@ This is the **Agent Workflow Bible**. It must include:
    - Step 4: Test Thoroughly (stack-specific commands)
    - Step 5: Update `progress.txt`
    - Step 6: Commit Changes (all in one commit)
-3. **Blocking Issues Section** — when to stop, what NOT to do (no fake commits, no marking passes true)
+3. **Blocking Issues Section** — Detailed rules for when an Agent must STOP and ask for human help. This is critical for preventing wasted API tokens and incorrect commits.
+
+   Must include ALL of the following subsections:
+
+   **a. Blocking Scenarios (when to stop):**
+   List at least these 4 scenarios:
+   - Missing environment config: API keys in `.env` not filled, external service accounts not created, database not initialized
+   - External dependency unavailable: third-party API down, OAuth requiring human approval, paid service upgrade needed, rate limit exceeded
+   - Testing impossible: feature requires real user accounts, depends on undeployed external systems, needs specific hardware, API behavior does not match documentation
+   - Ambiguous requirements: PRD lacks detail needed to implement, two tasks have conflicting requirements
+
+   **b. DO NOT / DO rules:**
+   ```
+   **DO NOT (禁止):**
+   - ❌ Submit a git commit
+   - ❌ Set task.json passes to true
+   - ❌ Pretend the task is complete
+   - ❌ Skip the failing step and move to the next one
+
+   **DO (必须):**
+   - ✅ Record current progress and blocking reason in `progress.txt`
+   - ✅ Output a clear blocking message explaining what human help is needed
+   - ✅ STOP the task and wait for human intervention
+   - ✅ Preserve all code changes in the working directory (do not revert)
+   ```
+
+   **c. Blocking message format (强制模板):**
+   The Agent must output blocking information in this exact format:
+
+   ```
+   🚫 任务阻塞 - 需要人工介入
+
+   **当前任务**: [task title from task.json]
+
+   **已完成的工作**:
+   - [completed code/config]
+
+   **阻塞原因**:
+   - [specific reason why cannot continue]
+
+   **需要人工帮助**:
+   1. [specific step 1]
+   2. [specific step 2]
+   ...
+
+   **解除阻塞后**:
+   - 运行 [command] 继续任务
+   ```
+
+   **d. progress.txt logging requirement:**
+   When blocked, the Agent must also append to `progress.txt`:
+
+   ```
+   ## [Date] - BLOCKED: [task title]
+
+   **Blocked at step**: [which step in the task]
+   **Reason**: [blocking reason]
+   **Completed before block**: [what was done]
+   **Needs human**: [what human needs to do]
+   ```
+
 4. **Project Structure** — directory map
 5. **Commands** — stack-specific dev/test/build commands
-6. **Coding Conventions** — stack-specific style rules
+6. **Coding Conventions** — at least 3-5 specific rules (naming, file organization, error handling, logging)
 7. **Key Rules** — one task per session, test before commit, never remove tasks
+8. **New Session Onboarding** — If you are a NEW Claude Code session with no prior conversation history, read this file first, then task.json, then progress.txt, then run `git log --oneline -20`
 
 Tailor testing commands to the detected tech stack:
 
@@ -266,6 +343,22 @@ Save both files to the target directory and make `run-automation.sh` executable.
 - Reference links with real URLs:
   - SamuelQZQ's project: `https://github.com/SamuelQZQ/auto-coding-agent-demo`
   - Anthropic article: `https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents`
+
+**`next-task.txt`** (required for Semi-Auto and Full-Auto modes)
+
+A minimal prompt file used by `claude -p`. Must follow the single-source principle: do not repeat rules from CLAUDE.md, only reference them.
+
+```
+你正在启动一个全新的 Claude Code session，没有任何历史上下文。
+
+请严格按以下顺序执行：
+
+1. 读取 CLAUDE.md — 这是你的工作流圣经，包含完整的文件读取顺序、任务执行步骤和阻塞处理规则
+2. 按照 CLAUDE.md 中的工作流，完成 task.json 中下一个 passes: false 的任务
+3. 每次只完成一个任务，然后停止
+
+⚠️ 不要假设任何历史上下文。所有项目状态都在文件中。
+```
 
 **`progress.txt`**
 
@@ -354,34 +447,61 @@ Do NOT touch `run-automation.sh`, `run-automation.ps1`, or `TECH-NOTES.md` unles
 
 ## AFTER BUILD / UPDATE — User Execution Guide
 
-Whether in Create Mode or Update Mode, after all files are generated or updated, **DO NOT start executing tasks automatically**. Instead, **use the AskUserQuestion tool** to present the user with a native Claude Code choice interface.
+Whether in Create Mode or Update Mode, after all files are generated or updated, **DO NOT start executing tasks automatically**. First perform pre-execution checks, then use the `AskUserQuestion` tool to let the user choose a mode.
 
-### Required Action
+### Pre-execution Checks
 
-Call the `AskUserQuestion` tool with a single-select question offering three development modes:
+Before presenting choices, verify:
+- [ ] `next-task.txt` exists in the target directory
+- [ ] `.env` file exists (if not, warn: "请先运行 cp .env.example .env 并填写配置")
+- [ ] Git is initialized and has at least one commit (if not, warn: "请先运行 git init && git add . && git commit -m 'Initial commit'")
 
-**Question**: `Agent Workspace Ready — How do you want to start development?`
+### AskUserQuestion — Primary Choice
+
+**Question**: `Agent Workspace Ready — 选择开发模式`
 
 **Options**:
 
-1. **Manual Mode (Recommended for first 1-2 tasks)**
-   - Description: `Start an interactive Claude Code session. You confirm each tool call. Best for verifying the Agent understands your project.`
-   - Preview: `claude\nThen: "请按照 CLAUDE.md 中的工作流，完成 task.json 中的下一个任务。"`
+1. **Manual Mode（推荐前 1-2 个任务）**
+   - Description: `交互式 session，每个工具调用都需确认。适合验证 Agent 是否理解项目。`
+   - Preview: `claude\n然后输入: "请按照 CLAUDE.md 完成下一个任务。"`
 
-2. **Semi-Auto Mode (Recommended after tasks are flowing)**
-   - Description: `Non-interactive print mode. AI executes tool calls without confirmation. Faster, but review commits carefully.`
-   - Preview: `claude -p --dangerously-skip-permissions`
+2. **Semi-Auto Mode（跑顺后推荐）**
+   - Description: `非交互式，每次运行一个 task 后自动退出，下次再手动触发。上下文干净。`
+   - Preview: `claude -p --dangerously-skip-permissions < next-task.txt`
 
-3. **Full-Auto Mode (Unattended loop — use when away)**
-   - Description: `Run the automation script that loops N times, starting a fresh Claude Code process each iteration.`
+3. **Full-Auto Mode（人离开时用）**
+   - Description: `脚本自动循环 N 次，每次启动全新 Claude Code 进程。`
    - Preview: `Linux/macOS/Git Bash: ./run-automation.sh 10\nWindows PowerShell: .\run-automation.ps1 -Runs 10`
 
-**Rules**:
-- Wait for the user's answer via AskUserQuestion before doing anything else.
-- If the user selects Manual Mode, do NOT execute `claude` yourself. Just tell them the command.
-- If the user selects Semi-Auto Mode, do NOT execute `claude -p` yourself. Just tell them the command.
-- If the user selects Full-Auto Mode, do NOT execute the script yourself. Just tell them the command.
-- If the user does not select any option, **stop here** and let them decide later.
+### Actions by Mode
+
+**If user selects Manual Mode:**
+- Tell the user: `运行 claude，然后输入："请按照 CLAUDE.md 中的工作流，完成 task.json 中的下一个任务。"`
+- Do NOT execute `claude` yourself. The user must start it manually.
+
+**If user selects Semi-Auto Mode:**
+- Confirm `next-task.txt` exists in the project directory.
+- AskUserQuestion secondary: `现在立即执行第一个 task？`
+  - **Yes**: `cd [project-dir] && claude -p --dangerously-skip-permissions < next-task.txt`
+    - Execute via Bash tool. This will block until `claude -p` finishes (one task completes and exits).
+    - After completion, read `task.json` to check if `passes` flipped to true.
+    - Report: "Task X [completed/skipped/blocked]. [Y] tasks remaining."
+  - **No**: Tell user to run the command manually when ready.
+
+**If user selects Full-Auto Mode:**
+- AskUserQuestion secondary: `现在立即启动自动化循环（默认 10 次）？`
+  - **Yes**: `cd [project-dir] && ./run-automation.sh 10` (or `.un-automation.ps1 -Runs 10` on Windows)
+    - Execute via Bash tool. The script handles the loop.
+    - Report: "Automation started. Logs will be saved to automation-logs/."
+  - **No**: Tell user to run the command manually when ready.
+
+### Important Rules
+
+- Manual Mode: never execute — the user must control the interactive session.
+- Semi-Auto Mode: execute one run only, then stop and report.
+- Full-Auto Mode: execute the loop script, which itself handles multiple runs.
+- If the user does not confirm execution in the secondary AskUserQuestion, **stop here**.
 
 ---
 
@@ -400,6 +520,7 @@ Before finishing, verify that the target directory contains:
 - [ ] `QUICKSTART.md`
 - [ ] `TECH-NOTES.md`
 - [x] `progress.txt`
+- [ ] `next-task.txt`
 - [ ] Basic project directory structure
 - [ ] A runnable stub entry point
 - [ ] A zip file of the entire workspace (create mode only)
