@@ -174,6 +174,124 @@ Skill 生成完文件后，会弹出 Claude Code 原生选择界面，让用户�
 
 ---
 
+---
+
+## 第五阶段：深度修复与帮执行策略（2026-04-18）
+
+### 用户反馈驱动的改进
+
+首次部署后，用户提出了几个关键问题，这些问题暴露了 skill 在实际使用中的断层：
+
+**问题 1：阻塞处理过于简略**
+
+用户指出 SKILL.md Step 6 中只写了：
+> "Blocking Issues Section — when to stop, what NOT to do"
+
+对比 SamuelQZQ 原项目的 CLAUDE.md（108-161 行），发现原项目有完整的 4 层阻塞处理：
+- 4 种具体阻塞场景
+- 3禁3必规则
+- 标准阻塞信息格式（含 🚫 图标模板）
+- progress.txt 记录要求
+
+**修复**：Step 6 重写为包含 4 个子节的详细规范，强制要求生成的 CLAUDE.md 包含完整的阻塞处理流程。
+
+**问题 2：next-task.txt 不存在**
+
+用户发现 Semi-Auto 模式需要 `claude -p < prompt`，但 skill 没有生成 prompt 文件。用户需要自己写 prompt。
+
+**修复**：Step 9 新增 `next-task.txt` 生成，作为 Semi-Auto 和 Full-Auto 的预写 prompt。
+
+**问题 3：next-task.txt 与 CLAUDE.md 指令重复**
+
+最初的 next-task.txt 设计列出了"读文件→执行任务"的具体步骤，和 CLAUDE.md 中的工作流步骤重复。这会导致双来源指令冲突，模型可能困惑。
+
+**修复**：应用单一来源原则。next-task.txt 只负责"指向"CLAUDE.md，不重复任何规则：
+```
+1. 读取 CLAUDE.md — 这是你的工作流圣经
+2. 按照 CLAUDE.md 完成 task.json 中的下一个任务
+3. 每次只完成一个任务，然后停止
+```
+
+同时，CLAUDE.md 新增"New Session Onboarding"节，让新 session 能自助恢复现场。
+
+**问题 4：只教不执行**
+
+用户选择模式后，skill 只是告诉命令，用户还要手动敲。对于 Semi-Auto 和 Full-Auto，这造成了体验断层。
+
+**修复**：AFTER BUILD 改为"帮执行"策略：
+- **Manual**：只教不执行（无法代理交互）
+- **Semi-Auto**：AskUserQuestion 二次确认 → 执行一次 `claude -p < next-task.txt` → 阻塞等待 → 报告结果
+- **Full-Auto**：AskUserQuestion 二次确认 → 执行 `./run-automation.sh 10`
+
+**问题 5：Step 4-7 描述过于笼统**
+
+architecture.md 只有 9 个节标题，没有内容模板，生成的文档质量不稳定。
+
+**修复**：
+- Step 4：每个节附带"必须包含什么"的模板说明
+- Step 5：增加 task 粒度标准（30-60 分钟、最多 8 steps）
+- Step 6：Coding Conventions 要求至少 3-5 条具体规则
+
+### 关键设计决策
+
+**为什么 Manual Mode 不帮执行？**
+
+`claude` 是交互式 session，需要用户逐一手动确认工具调用。skill 无法代理这种交互。所以 Manual Mode 只能告诉用户命令。
+
+**为什么 Semi/Full-Auto 需要二次确认？**
+
+- 用户可能需要先 review 生成的文件
+- 可能需要先填写 `.env` 的 API Key
+- 可能需要先 `git init` 和初始 commit
+
+二次确认给用户一个"暂停检查"的机会。
+
+**为什么 next-task.txt 不重复 CLAUDE.md 规则？**
+
+如果 prompt 和 CLAUDE.md 的指令不一致，模型会困惑：到底听谁的？单一来源原则消除了这种冲突。
+
+### 新增问题发现与修复
+
+**问题 6：模板层仍有 CS2 残留**
+
+`run-automation.sh.template` 和 `run-automation.ps1.template` 里仍有 `Project: CS2 Monitor` 硬编码。
+
+**修复**：替换为 `[PROJECT_NAME]` 占位符，SKILL.md Step 8 明确要求替换。
+
+**问题 7：URL 引用不完整**
+
+TECH-NOTES.md 的 SKILL.md 指导中只写了"Reference links to SamuelQZQ project and Anthropic article"，没有真实 URL。
+
+**修复**：写入真实可点击链接。
+
+---
+
+## 修改后的执行流程
+
+```
+用户: "帮我把 PRD.md 部署成自动编程 Agent 工作区"
+  ↓
+Skill 读取 PRD → 检测技术栈 → 生成所有文件（含 next-task.txt + 高质量 Blocking Issues）
+  ↓
+Skill 检查 .env 和 git 是否就绪
+  ↓
+AskUserQuestion: 选择开发模式
+  ↓
+用户选 Semi-Auto
+  ↓
+AskUserQuestion: 现在执行第一个 task？
+  ↓
+用户选 Yes
+  ↓
+Skill 自动执行: cd [项目] && claude -p --dangerously-skip-permissions < next-task.txt
+  ↓
+阻塞等待完成
+  ↓
+报告: Task 1 已完成，还剩 9 个任务
+```
+
+---
+
 ## 参考链接
 
 - SamuelQZQ auto-coding-agent-demo: https://github.com/SamuelQZQ/auto-coding-agent-demo
