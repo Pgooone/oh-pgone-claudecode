@@ -57,6 +57,7 @@ oh-pgone-claudecode/
 │   │   ├── wordtranslate/            # Word 翻译
 │   │   ├── stop-notification/        # Stop 音频通知
 │   │   ├── deploy-long-running-agent/# 长时自动编程 Agent 工作区部署
+│   │   ├── spec-to-prd/              # 规格/招标文档 → 需求工件流水线
 │   │   └── templates/                # Skill 模板
 │   │
 │   ├── agents/                       # 【智能体】
@@ -121,6 +122,13 @@ oh-pgone-claudecode/
 - ✅ **Stop Hook 音频反馈**: Claude 完成回复后自动播放通知音
 - ✅ **跨平台配置**: Windows / macOS / Linux 示例全覆盖
 - ✅ **Skill 化封装**: 提供可复用的 `stop-notification` Skill
+
+#### 4. Spec-to-PRD 需求工件流水线 (Spec to PRD Pipeline)
+- ✅ **五工件流水线**: 结构化解析 → 双语术语表 → 技术分析 → 忠实翻译 → 需求 PRD
+- ✅ **全链路追溯**: PRD 需求可追溯到源文档章节，开放问题贯穿全链
+- ✅ **多文档类型**: 支持规格书、招标书/RFP、合同、数据手册等
+- ✅ **标准化格式**: FR-AREA-NN 需求 ID、四列术语表、风险登记表、追溯矩阵
+- ✅ **量化验证**: 3 组测试用例，With Skill 通过率 100%（26/26），较基线提升 23%
 
 #### 3. 长时自动编程 Agent 部署 (Deploy Long-Running Agent)
 - ✅ **PRD 转 Agent 工作区**: 读取 PRD 一键生成完整的 AI 自动编程环境
@@ -187,6 +195,7 @@ cat .claude/logs/audit-$(date +%Y-%m-%d).log
 | [hooks-case-study.md](.claude/hooks/hooks-case-study.md) | Hooks 案例教程 |
 | [claude-code-hooks-guide.md](.claude/hooks/claude-code-hooks-guide.md) | 完整 Hooks 指南 |
 | [skill/stop-notification](.claude/skill/stop-notification/SKILL.md) | Stop 音频通知 Skill |
+| [skill/spec-to-prd](.claude/skill/spec-to-prd/SKILL.md) | 规格/招标文档 → 需求工件流水线 Skill |
 | [skill/deploy-long-running-agent/SKILL.md](.claude/skill/deploy-long-running-agent/SKILL.md) | 长时自动编程 Agent 部署 Skill |
 | [skill/deploy-long-running-agent/JOURNEY.md](.claude/skill/deploy-long-running-agent/JOURNEY.md) | Skill 制作历程与经验总结 |
 
